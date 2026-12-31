@@ -12,3 +12,8 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# Large binary artifacts (generated / trained models)
+public/ort/
+*.onnx
+

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sat2World — 3D Satellite Map</title>
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <aside id="debug-panel" class="debug-panel" aria-label="调试面板">
+      <div class="panel-header">
+        <span class="panel-title">Sat2World</span>
+        <span id="backend-badge" class="panel-badge loading">初始化中</span>
+      </div>
+
+      <div class="panel-metrics">
+        <div class="metric-row">
+          <span class="metric-label">当前 Zoom</span>
+          <span id="zoom-value" class="metric-value">16.30</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">视野 Z17 瓦片</span>
+          <span id="tile-count-value" class="metric-value">0</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">推理后端</span>
+          <span id="backend-value" class="metric-value muted">加载模型...</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">平均推理耗时</span>
+          <span id="avg-latency-value" class="metric-value muted">—</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">LRU 缓存</span>
+          <span id="cache-count-value" class="metric-value">0 / 250</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">3D 建筑体量</span>
+          <span id="building-count-value" class="metric-value">0</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">3D 树木实例</span>
+          <span id="tree-count-value" class="metric-value">0</span>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="显示模式切换">
+        <button
+          id="mode-3d-btn"
+          class="mode-btn active"
+          type="button"
+          data-mode="3d"
+          aria-pressed="true"
+        >
+          3D 建模结果
+        </button>
+        <button
+          id="mode-2d-btn"
+          class="mode-btn"
+          type="button"
+          data-mode="2d"
+          aria-pressed="false"
+        >
+          2D 识别掩码
+        </button>
+      </div>
+
+      <div class="legend-row" aria-label="语义类别图例">
+        <span class="legend-item"><i class="swatch swatch-building"></i>建筑</span>
+        <span class="legend-item"><i class="swatch swatch-road"></i>道路</span>
+        <span class="legend-item"><i class="swatch swatch-rail"></i>铁路</span>
+        <span class="legend-item"><i class="swatch swatch-veg"></i>树林</span>
+        <span class="legend-item"><i class="swatch swatch-grass"></i>草坪</span>
+        <span class="legend-item"><i class="swatch swatch-water"></i>水体</span>
+      </div>
+
+      <button
+        id="ai-toggle-btn"
+        class="ai-toggle-btn active"
+        type="button"
+        aria-pressed="true"
+      >
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="ai-toggle-text">关闭 AI 实时建模</span>
+      </button>
+    </aside>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
